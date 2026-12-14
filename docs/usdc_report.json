@@ -1,0 +1,49 @@
+{
+  "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+  "network": "mainnet",
+  "schema": "chainlens/report/v1",
+  "evidence": {
+    "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+    "network": "mainnet",
+    "asset_record_found": true,
+    "controls": {
+      "auth_required": false,
+      "auth_revocable": true,
+      "auth_immutable": false,
+      "auth_clawback_enabled": false
+    },
+    "toml": {
+      "reachable": true,
+      "home_domain": "circle.com",
+      "org_name": "Circle Internet Financial, LLC",
+      "org_url": "https://www.circle.com",
+      "asset_declared": true,
+      "issuer_in_accounts": true,
+      "anchored": true,
+      "anchor_asset_type": "fiat"
+    },
+    "adoption": {
+      "authorized_accounts": 2645740,
+      "unauthorized_accounts": 0,
+      "authorized_to_maintain_liabilities": 1
+    },
+    "liquidity": {
+      "orderbook_exists": false,
+      "bid_count": 0,
+      "ask_count": 0,
+      "best_bid": "",
+      "best_ask": "",
+      "trades_observed": 20
+    }
+  },
+  "scores": {
+    "transparency": 30,
+    "adoption": 25,
+    "control_risk": 15,
+    "liquidity": 10
+  },
+  "total": 80,
+  "verdict": "credible",
+  "fingerprint": "400d35dde798719ba0d19b311e466ddb32bf968d578f1ea5afda31dca08e3089",
+  "generated_at": ""
+}
