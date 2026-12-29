@@ -1,8 +1,8 @@
 # ChainLens
 
-**A trust score for any Stellar asset string, computed from public on-chain data and anchored back on Stellar.**
+**A reproducible risk score for any Stellar asset string, computed from public on-chain data and anchored back on Stellar.**
 
-If someone hands you `USDC:GA5Z...K4KZVN`, how do you know it is Circle's USDC and not an lookalike issued by a random account? On Stellar, asset codes are not unique — the issuer account is part of the identity. I counted several `USDC` assets on mainnet with a single holder. ChainLens answers that question in one command.
+If someone hands you `USDC:GA5Z...K4KZVN`, how do you know it is Circle's USDC and not a lookalike issued by another account? On Stellar, asset codes are not unique. The issuer account is part of the identity. ChainLens checks that identity and returns a score with the evidence behind it.
 
 Built during **Stellar Hacks: Full Orbit** (Dec 2026).
 
@@ -19,9 +19,9 @@ Given `CODE:ISSUER`, ChainLens reads four things from public endpoints and retur
 | Control risk | 20 | Can the issuer claw back or freeze your balance? Flags that protect holders earn points. |
 | Liquidity evidence | 25 | Is there an XLM orderbook and/or recent trades? |
 
-A fingerprint is the SHA-256 of a canonical JSON payload (sorted keys, compact separators). Same evidence → same hash, every time, forever. That is the point: a third party can recompute it and check that the score was not quietly changed.
+A fingerprint is the SHA-256 of a canonical JSON payload (sorted keys, compact separators). The same evidence produces the same hash. A third party can recompute it and check whether a published report changed.
 
-`attest` writes that fingerprint into a `manage_data` operation on Stellar testnet, so the score has a public, timestamped, tamper-proof receipt.
+`attest` writes that fingerprint into a `manage_data` operation on Stellar testnet. The transaction gives the report a public timestamp and a record that can be checked later.
 
 ---
 
@@ -76,7 +76,7 @@ The command prints the transaction hash and explorer URL. The account secret is 
 
 ## Verifiable evidence from this hackathon
 
-All of this was produced during the event window. Nothing below is mocked.
+These checks were run during the event window against live Stellar data.
 
 - **Scored asset (real, mainnet):** `USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN` — Circle's USDC, 2.64M+ authorized holders, `circle.com` stellar.toml.
 - **Score:** 80/100 — transparency 30, adoption 25, control risk 15, liquidity 10. Full report: [`docs/usdc_report.json`](docs/usdc_report.json).
