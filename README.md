@@ -92,7 +92,9 @@ Explorer: https://stellar.expert/explorer/testnet/tx/ce5901747b61be98e057ba6193f
 
 43-second terminal recording of the actual commands: `selfcheck`, `compare` (real USDC vs the lookalike), `verify` (PASS against ledger 6237239), and `pytest` (30 passed).
 
-https://github.com/xiaohada/chainlens/releases/download/v1.1-demo/chainlens_demo.mp4
+https://vimeo.com/1258509266
+
+Mirror (direct mp4): https://github.com/xiaohada/chainlens/releases/download/v1.1-demo/chainlens_demo.mp4
 
 ---
 
