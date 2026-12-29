@@ -23,4 +23,7 @@ jobs:
       - name: Offline self-check
         run: PYTHONPATH=src python -m chainlens selfcheck
       - name: CLI smoke test
-        run: PYTHONPATH=src python -m chainlens analyze USDC:GDZYDKJ2Z5SXZ3L4EGA6CJ4UFWJTYGFPEBB3W4D5VGGHQFX6PGJ2HRXV --json | python -c "import json,sys; d=json.load(sys.stdin); assert 0 <= d['total'] <= 100; print('score', d['total'])"
+        run: |
+          PYTHONPATH=src python -m chainlens analyze USDC:GDZYDKJ2Z5SXZ3L4EGA6CJ4UFWJTYGFPEBB3W4D5VGGHQFX6PGJ2HRXV --json | python -c "import json,sys; d=json.load(sys.stdin); assert 0 <= d['total'] <= 100; print('score', d['total'])"
+          PYTHONPATH=src python -m chainlens verify --help >/dev/null
+          PYTHONPATH=src python -m chainlens compare --help >/dev/null

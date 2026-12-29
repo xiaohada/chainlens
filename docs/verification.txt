@@ -1,0 +1,56 @@
+ChainLens verification transcript — 2026-12-29 (UTC+8)
+All commands run against the public repo at commit containing `verify` and `compare`.
+
+$ PYTHONPATH=src python -m pytest -q
+..............................                                           [100%]
+30 passed, 1 warning in 1.52s
+
+$ PYTHONPATH=src python -m chainlens selfcheck
+  ChainLens offline self-check
+  --------------------------------------------------------
+  [PASS] canonical fingerprint is order-independent
+  [PASS] credible asset scores >=85 (got 100)
+  [PASS] ghost asset scores <40 (got 20)
+  [PASS] verdict labels are consistent
+  [PASS] clawback+revocable lowers control score (20->3)
+  [PASS] verdict thresholds monotonic
+  [PASS] bad asset ref rejected
+  --------------------------------------------------------
+  7/7 checks passed
+
+$ PYTHONPATH=src python -m chainlens verify \
+    --tx ce5901747b61be98e057ba6193fbae1d89693f8ddbd95952da1ae5e0c29daf1d \
+    --report docs/usdc_report.json
+  ChainLens anchor check: PASS
+  --------------------------------------------------------
+  Tx        ce5901747b61be98e057ba6193fbae1d89693f8ddbd95952da1ae5e0c29daf1d
+  Ledger    6237239  (2026-12-14T00:57:27Z)
+  Data key  cl_USDC_fp
+  On-chain  400d35dde798719ba0d19b311e466ddb32bf968d578f1ea5afda31dca08e3089
+  Report    400d35dde798719ba0d19b311e466ddb32bf968d578f1ea5afda31dca08e3089
+  Score     on-chain 80 / report 80
+  [ok] transaction_successful
+  [ok] fingerprint_matches
+  [ok] short_id_matches
+  [ok] score_matches
+
+$ PYTHONPATH=src python -m chainlens compare \
+    USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN \
+    USDC:GDZYDKJ2Z5SXZ3L4EGA6CJ4UFWJTYGFPEBB3W4D5VGGHQFX6PGJ2HRXV
+  ========================================================================
+                      USDC:GA5ZSEJ  USDC:GDZYDKJ
+  ========================================================================
+  transparency                  30             0
+  adoption                      25             0
+  control_risk                  15            20
+  liquidity                     10             0
+  ------------------------------------------------------------------------
+  TOTAL                         80            20
+  VERDICT                 credible     high-risk
+
+  Delta: 60 points
+
+Note on control_risk: the lookalike scores 20/20 there because its issuer has
+not enabled clawback or revocable flags. That is intentional — an empty account
+is not automatically more trustworthy than an issuer with a real compliance
+toolkit. The other three dimensions are what separate the two assets.
